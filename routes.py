@@ -193,29 +193,29 @@ async def display_dhammapada(number: param_dhammapada_number = None,
      **noauth,  # pyright: ignore
      )
 async def drawing_templates_generator(
-                        width=BASE_DEFAULTS['width'],
-                        height=BASE_DEFAULTS['height'],
-                        spacing=BASE_DEFAULTS['spacing'],
-                        columns=BASE_DEFAULTS['columns'],
-                        page=BASE_DEFAULTS['page'],
-                        dpi=BASE_DEFAULTS['dpi'],
-                        shape=BASE_DEFAULTS['shape'],
-                        dont_interlace=BASE_DEFAULTS['dont_interlace'],
-                        file_format=BASE_DEFAULTS['file_format'],
-                        stroke_width=BASE_DEFAULTS['stroke_width'],
-                        stroke_color=BASE_DEFAULTS['stroke_color'],
-                        fill_color=BASE_DEFAULTS['fill_color'],
-                        background_color=BASE_DEFAULTS['background_color'],
-                        equidistant=BASE_DEFAULTS['equidistant'],
-                        number_of_dots=BASE_DEFAULTS['number_of_dots'],
-                        filename=BASE_DEFAULTS['filename'],
-                        footer=BASE_DEFAULTS['footer'],
-                        dont_center=BASE_DEFAULTS['dont_center'],
-                        json_output=BASE_DEFAULTS['json_output'],
+                        width: param_width=BASE_DEFAULTS["width"],
+                        height: param_height=BASE_DEFAULTS["height"],
+                        spacing: param_spacing=BASE_DEFAULTS["spacing"],
+                        columns: param_columns=BASE_DEFAULTS["columns"],
+                        page: param_page=BASE_DEFAULTS["page"],
+                        dpi: param_dpi=BASE_DEFAULTS["dpi"],
+                        #  shape: param_shape=BASE_DEFAULTS["square"],
+                        dont_interlace: param_dont_interlace=BASE_DEFAULTS["dont_interlace"],
+                        file_format: param_file_format=BASE_DEFAULTS["file_format"],
+                        stroke_width: param_stroke_width=BASE_DEFAULTS["stroke_width"],
+                        stroke_color: param_stroke_color=BASE_DEFAULTS["stroke_color"],
+                        fill_color: param_fill_color=BASE_DEFAULTS["fill_color"],
+                        background_color: param_optional_background_color=BASE_DEFAULTS["background_color"],
+                        equidistant: param_equidistant=BASE_DEFAULTS["equidistant"],
+                        number_of_dots: param_number_of_dots=BASE_DEFAULTS["number_of_dots"],
+                        filename: param_filename=BASE_DEFAULTS["filename"],
+                        footer: param_footer=BASE_DEFAULTS["footer"],
+                        dont_center: param_dont_center=BASE_DEFAULTS["dont_center"],
+                        json_output: param_json_output=BASE_DEFAULTS["json_output"],
                       ) -> Response:
-    #  dtg_params = {k: v for k, v in locals().items()}
-    #
-    #  dtg_shape = dtg_params.pop("shape")
+    dtg_params = {k: v for k, v in locals().items()}
+
+    dtg_shape = dtg_params.pop("shape")
 
     dtg = DrawingTemplatesGenerator(
         width=width,
@@ -224,7 +224,7 @@ async def drawing_templates_generator(
         columns=columns,
         page=page,
         dpi=dpi,
-        shape=shape,
+        shape=dtg_shape,
         dont_interlace=dont_interlace,
         file_format=file_format,
         stroke_width=stroke_width,
