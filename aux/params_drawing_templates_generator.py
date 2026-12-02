@@ -4,7 +4,10 @@ from typing import Literal
 
 from litestar.params import Parameter
 
-from drawing_templates_generator.defaults import SUPPORTED_FORMATS
+from drawing_templates_generator.defaults import (
+        MODE_DEFAULT,
+        SUPPORTED_FORMATS
+        )
 
 # https://docs.litestar.dev/latest/reference/params.html#litestar.params.Parameter
 
@@ -57,11 +60,9 @@ param_dpi = Annotated[int | None,
                               )]
 
 
-param_shape = Annotated[str,
+param_shape = Annotated[Literal[*MODE_DEFAULT.keys()],
                               Parameter(
-                                  description="Shape",
-                                  min_length=0,
-                                  max_length=22
+                                  description="Mode (Shape)",
                               )]
 
 
