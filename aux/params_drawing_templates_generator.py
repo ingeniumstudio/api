@@ -16,12 +16,14 @@ param_width = Annotated[int | None,
                                   le=4096
                               )]
 
+
 param_height = Annotated[int | None,
                               Parameter(
                                   description="Height",
                                   ge=0,
                                   le=4096
                               )]
+
 
 param_spacing = Annotated[int | None,
                               Parameter(
@@ -30,12 +32,14 @@ param_spacing = Annotated[int | None,
                                   le=1024
                               )]
 
+
 param_columns = Annotated[int | None,
                               Parameter(
                                   description="Columns",
                                   ge=0,
                                   le=1024
                               )]
+
 
 param_page = Annotated[str | None,
                               Parameter(
@@ -44,6 +48,7 @@ param_page = Annotated[str | None,
                                   max_length=12
                               )]
 
+
 param_dpi = Annotated[int | None,
                               Parameter(
                                   description="ImageMagick resolution for PDF",
@@ -51,12 +56,14 @@ param_dpi = Annotated[int | None,
                                   le=4096
                               )]
 
+
 param_shape = Annotated[str,
                               Parameter(
                                   description="Shape",
                                   min_length=0,
                                   max_length=22
                               )]
+
 
 param_dont_interlace = Annotated[bool | None,
                           Parameter(
@@ -66,10 +73,10 @@ param_dont_interlace = Annotated[bool | None,
 
 param_file_format = Annotated[Literal[*SUPPORTED_FORMATS] | None,
                               Parameter(
-                                  description="File format ('png' or 'pdf')",
-                                  min_length=0,
-                                  max_length=12
+                                  description=f"File format. Valid values "
+                                              f"are: {SUPPORTED_FORMATS}",
                               )]
+
 
 param_stroke_width = Annotated[float | None,
                               Parameter(
@@ -78,12 +85,14 @@ param_stroke_width = Annotated[float | None,
                                   le=1024
                               )]
 
+
 param_stroke_color = Annotated[str | None,
                                Parameter(
                                    description="Stroke color",
                                    min_length=0,
                                    max_length=32
                                )]
+
 
 param_fill_color = Annotated[str | None,
                                Parameter(
@@ -92,6 +101,7 @@ param_fill_color = Annotated[str | None,
                                    max_length=32
                                )]
 
+
 param_optional_background_color = Annotated[str | None,
                                        Parameter(
                                            description="Background color",
@@ -99,11 +109,13 @@ param_optional_background_color = Annotated[str | None,
                                            max_length=32
                                        )]
 
+
 param_equidistant = Annotated[bool | None,
                           Parameter(
                               description="Circles' origins have the same "
                                           "distance between each other",
                           )]
+
 
 param_number_of_dots = Annotated[int | None,
                               Parameter(
