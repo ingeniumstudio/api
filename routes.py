@@ -199,7 +199,7 @@ async def drawing_templates_generator(
                         columns: param_columns=BASE_DEFAULTS["columns"],
                         page: param_page=BASE_DEFAULTS["page"],
                         dpi: param_dpi=BASE_DEFAULTS["dpi"],
-                        #  shape: param_shape=BASE_DEFAULTS["square"],
+                        shape: param_shape=BASE_DEFAULTS["shape"],
                         dont_interlace: param_dont_interlace=BASE_DEFAULTS["dont_interlace"],
                         file_format: param_file_format=BASE_DEFAULTS["file_format"],
                         stroke_width: param_stroke_width=BASE_DEFAULTS["stroke_width"],
@@ -213,9 +213,9 @@ async def drawing_templates_generator(
                         dont_center: param_dont_center=BASE_DEFAULTS["dont_center"],
                         json_output: param_json_output=BASE_DEFAULTS["json_output"],
                       ) -> Response:
-    dtg_params = {k: v for k, v in locals().items()}
 
-    dtg_shape = dtg_params.pop("shape")
+    #  dtg_params = {k: v for k, v in locals().items()}
+    #  dtg_shape = dtg_params.pop("shape")
 
     dtg = DrawingTemplatesGenerator(
         width=width,
@@ -224,7 +224,7 @@ async def drawing_templates_generator(
         columns=columns,
         page=page,
         dpi=dpi,
-        shape=dtg_shape,
+        shape=shape,
         dont_interlace=dont_interlace,
         file_format=file_format,
         stroke_width=stroke_width,
