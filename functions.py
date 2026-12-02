@@ -5,7 +5,7 @@ import json
 import os
 import random
 import subprocess
-import sys
+#  import sys
 
 from wand.image import Image
 from wand.drawing import Drawing
@@ -50,25 +50,22 @@ def get_dhammapada(number: int | None = None):
     #  print(verse, signature, sep="\n\n")
 
 
-def get_dhammapada_qid(show_time=True, space_padding=False) -> str:
+def get_dhammapada_qid(show_time=True) -> str:
 
     qid_dhammapada_filename = os.path.expanduser("~/.dhammapada-bot.txt")
     qid_dhammapada = open(qid_dhammapada_filename, "r").read()
 
     file_modification_time = os.path.getmtime(qid_dhammapada_filename)
     date_time = datetime.datetime.fromtimestamp(file_modification_time)
-    formatted_date_time = date_time.strftime("%a %d %b %Y, %I:%M:%S%p GMT-3:00")
+    formatted_date_time = date_time.strftime("%a %d %b %Y, %I:%M:%S%p"
+                                             " GMT-3:00")
     time = f"[{formatted_date_time}]"
 
     lines = qid_dhammapada.split('\n')
-    #  line_size = max(map(len, lines))  # size of the biggest line
-    #  text_lines = [f"{line:<{line_size if space_padding else 0}}"
-    #                for line in lines]
     text_lines = [line for line in lines]
 
     if show_time:
         text_lines.append('')
-        #  text_lines.append(f"{time:>{line_size}}")
         text_lines.append(time)
 
     text = '\n'.join(text_lines)

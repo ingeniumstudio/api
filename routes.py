@@ -103,11 +103,12 @@ async def root_path() -> Redirect:
      **noauth,  # pyright: ignore
      )
 async def dhammapada_qid(format: param_dhammapada_format = None,
-                         space_padding: param_space_padding = False,
                          ) -> str | Response:
 
     #  text = get_dhammapada_qid(show_time=True, space_padding=space_padding)
-    text = get_dhammapada_qid(show_time=False, space_padding=space_padding)
+    #  text = get_dhammapada_qid(show_time=False, space_padding=space_padding)
+    #  text = get_dhammapada_qid(show_time=False)
+    text = get_dhammapada_qid(show_time=True)
 
     if format == "png":
         png_bytes = text_to_image(text=text,
