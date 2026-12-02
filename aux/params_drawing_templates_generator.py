@@ -63,7 +63,7 @@ param_dpi = Annotated[int | None,
 param_shape = Annotated[Literal[*MODE_DEFAULT.keys()],
                               Parameter(
                                   description=f"Mode (Shape). Valid values "
-                                              f"are {MODE_DEFAULT.keys()}",
+                                              f"are: {MODE_DEFAULT.keys()}",
                               )]
 
 
@@ -137,8 +137,8 @@ param_filename = Annotated[str | None,
 
 param_footer = Annotated[bool | None,
                           Parameter(
-                              description="Show footer (currently "
-                                          "unimplemented)"
+                              description="Show footer *(currently "
+                                          "unimplemented)*."
                           )]
 
 
