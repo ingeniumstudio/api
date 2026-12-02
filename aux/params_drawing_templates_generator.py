@@ -71,7 +71,7 @@ param_dont_interlace = Annotated[bool | None,
                           )]
 
 
-param_file_format = Annotated[Literal[*SUPPORTED_FORMATS] | None,
+param_file_format = Annotated[Literal[*SUPPORTED_FORMATS],
                               Parameter(
                                   description=f"File format. Valid values "
                                               f"are: {SUPPORTED_FORMATS}",
