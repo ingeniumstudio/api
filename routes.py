@@ -239,16 +239,31 @@ async def drawing_templates_generator(
         json_output=json_output,
     )
 
-    #  dtg = DrawingTemplatesGenerator(shape=dtg_shape, **dtg_params)
     dtg.do_draw()
-    dtg.generate_image_blob()
 
-    return Response(
-        content=dtg.png,
-        media_type="image/png",
-        headers=Headers({"Content-Disposition":
-                         "inline; filename=image.png"})
-    )
+    if file_format == "png":
+        dtg.generate_png_blob()
+        dtg.generate_filename()
+
+        return Response(
+            content=dtg.png,
+            media_type="image/png",
+            headers=Headers({"Content-Disposition":
+                             f"inline; filename={dtg.filename}"})
+                             #  "inline; filename=image.png"})
+        )
+
+    elif file_format == "pdf":
+        dtg.generate_pdf_blob()
+        dtg.generate_filename()
+
+        return Response(
+            content=dtg.pdf,
+            media_type="application/pdf",
+            headers=Headers({"Content-Disposition":
+                             f"inline; filename={dtg.filename}"})
+                             #  "inline; filename=image.png"})
+        )
 
 
 @get("/text-to-image",
