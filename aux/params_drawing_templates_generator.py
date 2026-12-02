@@ -90,7 +90,7 @@ param_fill_color = Annotated[str | None,
                                    max_length=32
                                )]
 
-param_background_color = Annotated[str | None,
+param_optional_background_color = Annotated[str | None,
                                        Parameter(
                                            description="Background color",
                                            min_length=0,
