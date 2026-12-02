@@ -202,7 +202,7 @@ async def drawing_templates_generator(
         columns=columns,
         page=page,
         dpi=dpi,
-        shape=shape,
+        shape=dtg_shape,
         dont_interlace=dont_interlace,
         file_format=file_format,
         stroke_width=stroke_width,
