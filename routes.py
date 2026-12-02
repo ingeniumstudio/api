@@ -193,13 +193,13 @@ async def display_dhammapada(number: param_dhammapada_number = None,
      **noauth,  # pyright: ignore
      )
 async def drawing_templates_generator(
+                        shape: param_shape=BASE_DEFAULTS["shape"],
                         width: param_width=BASE_DEFAULTS["width"],
                         height: param_height=BASE_DEFAULTS["height"],
                         spacing: param_spacing=BASE_DEFAULTS["spacing"],
                         columns: param_columns=BASE_DEFAULTS["columns"],
                         page: param_page=BASE_DEFAULTS["page"],
                         dpi: param_dpi=BASE_DEFAULTS["dpi"],
-                        shape: param_shape=BASE_DEFAULTS["shape"],
                         dont_interlace: param_dont_interlace=BASE_DEFAULTS["dont_interlace"],
                         file_format: param_file_format=BASE_DEFAULTS["file_format"],
                         stroke_width: param_stroke_width=BASE_DEFAULTS["stroke_width"],

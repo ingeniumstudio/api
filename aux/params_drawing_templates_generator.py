@@ -49,7 +49,8 @@ param_dpi = Annotated[int | None,
                                   le=4096
                               )]
 
-param_shape = Annotated[str | None,
+#  param_shape = Annotated[str | None,
+param_shape = Annotated[str,
                               Parameter(
                                   description="Shape",
                                   min_length=0,
