@@ -4,6 +4,8 @@ from typing import Literal
 
 from litestar.params import Parameter
 
+from drawing_templates_generator.defaults import SUPPORTED_FORMATS
+
 # https://docs.litestar.dev/latest/reference/params.html#litestar.params.Parameter
 
 
@@ -49,7 +51,6 @@ param_dpi = Annotated[int | None,
                                   le=4096
                               )]
 
-#  param_shape = Annotated[str | None,
 param_shape = Annotated[str,
                               Parameter(
                                   description="Shape",
@@ -63,7 +64,7 @@ param_dont_interlace = Annotated[bool | None,
                           )]
 
 
-param_file_format = Annotated[str | None,
+param_file_format = Annotated[Literal[*SUPPORTED_FORMATS] | None,
                               Parameter(
                                   description="File format ('png' or 'pdf')",
                                   min_length=0,

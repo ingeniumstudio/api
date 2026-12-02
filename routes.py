@@ -250,7 +250,6 @@ async def drawing_templates_generator(
             media_type="image/png",
             headers=Headers({"Content-Disposition":
                              f"inline; filename={dtg.filename}"})
-                             #  "inline; filename=image.png"})
         )
 
     elif file_format == "pdf":
@@ -262,7 +261,6 @@ async def drawing_templates_generator(
             media_type="application/pdf",
             headers=Headers({"Content-Disposition":
                              f"inline; filename={dtg.filename}"})
-                             #  "inline; filename=image.png"})
         )
 
 
