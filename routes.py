@@ -215,7 +215,9 @@ async def drawing_templates_generator(
         footer=footer,
         dont_center=dont_center,
         json_output=json_output,
-    dtg = DrawingTemplatesGenerator(shape=dtg_shape, **dtg_params)
+    )
+
+    #  dtg = DrawingTemplatesGenerator(shape=dtg_shape, **dtg_params)
     dtg.do_draw()
     dtg.generate_image_blob()
 
