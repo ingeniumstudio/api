@@ -214,7 +214,7 @@ def git_pull_repository(repository_local_directory,
 
 def ntfy_client(message, title="", priority="default"):
 
-    args = ["/home/u07/.venv/bin/ntfy-client",
+    args = [os.path,expanduser("~/.venv/bin/ntfy-client"),
             "pub",
             "--server-hostname", secret_config.NTFY_SERVER_HOSTNAME,
             "--topic", secret_config.NTFY_TOPIC,
