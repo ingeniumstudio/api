@@ -25,6 +25,127 @@ param_padding = Annotated[int,
                                   le=1024
                               )]
 
+
+param_width = Annotated[int,
+                              Parameter(
+                                  description="Width",
+                                  ge=0,
+                                  le=4096
+                              )]
+
+param_height = Annotated[int,
+                              Parameter(
+                                  description="Height",
+                                  ge=0,
+                                  le=4096
+                              )]
+
+param_spacing = Annotated[int,
+                              Parameter(
+                                  description="Inner spacing",
+                                  ge=0,
+                                  le=1024
+                              )]
+
+param_columns = Annotated[int,
+                              Parameter(
+                                  description="Columns",
+                                  ge=0,
+                                  le=1024
+                              )]
+
+param_page = Annotated[str,
+                              Parameter(
+                                  description="ImageMagick page",
+                                  min_length=1,
+                                  max_length=12
+                              )]
+
+param_dpi = Annotated[int,
+                              Parameter(
+                                  description="ImageMagick resolution for PDF",
+                                  ge=72,
+                                  le=4096
+                              )]
+
+param_shape = Annotated[str,
+                              Parameter(
+                                  description="Shape",
+                                  min_length=0,
+                                  max_length=22
+                              )]
+
+param_dont_interlace = Annotated[bool,
+                          Parameter(
+                              description="Don't interlace",
+                          )]
+
+
+param_file_format = Annotated[str,
+                              Parameter(
+                                  description="File format ('png' or 'pdf')",
+                                  min_length=0,
+                                  max_length=12
+                              )]
+
+param_stroke_width = Annotated[int,
+                              Parameter(
+                                  description="Stroke width",
+                                  ge=0,
+                                  le=1024
+                              )]
+
+param_stroke_color = Annotated[str,
+                               Parameter(
+                                   description="Stroke color",
+                                   min_length=0,
+                                   max_length=32
+                               )]
+
+param_fill_color = Annotated[str,
+                               Parameter(
+                                   description="Fill color",
+                                   min_length=0,
+                                   max_length=32
+                               )]
+
+param_equidistant = Annotated[bool,
+                          Parameter(
+                              description="Circles' origins have the same "
+                                          "distance between each other",
+                          )]
+
+param_number_of_dots = Annotated[int,
+                              Parameter(
+                                  description="Number of dots",
+                                  ge=0,
+                                  le=1024
+                              )]
+
+
+param_filename = Annotated[str,
+                               Parameter(
+                                   description="File name",
+                                   min_length=0,
+                                   max_length=32
+                               )]
+
+param_footer = Annotated[bool,
+                          Parameter(
+                              description="Show footer"
+                          )]
+
+param_dont_center = Annotated[bool,
+                          Parameter(
+                              description="Don't center the content vertically"
+                          )]
+
+
+param_json_output = Annotated[bool,
+                          Parameter(
+                              description="Wether output metadata as json"
+                          )]
+
 param_space_padding = Annotated[bool,
                           Parameter(
                               description="Makes all lines the same lenght by adding spaces after text",

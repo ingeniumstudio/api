@@ -48,6 +48,30 @@ from aux.params import (
     param_dhammapada_format,
 )
 
+from drawing_templates_generator import DrawingTemplatesGenerator
+
+from aux.params_drawing_templates_generator import (
+        param_width,
+        param_height,
+        param_spacing,
+        param_columns,
+        param_page,
+        param_dpi,
+        param_shape,
+        param_dont_interlace,
+        param_file_format,
+        param_stroke_width,
+        param_stroke_color,
+        param_fill_color,
+        #  param_background_color,
+        param_equidistant,
+        param_number_of_dots,
+        param_filename,
+        param_footer,
+        param_dont_center,
+        param_json_output,
+)
+
 from database import Text
 
 import secret_config
@@ -139,6 +163,68 @@ async def display_dhammapada(number: param_dhammapada_number = None,
         )
 
     return text
+
+
+@get("/drawing-templates-generator",
+     summary="generate templates for drawing",
+     description="generate templates for drawing",
+     **noauth,  # pyright: ignore
+     )
+async def drawing_templates_generator(
+                        width: param_width=None,
+                        height: param_height=None,
+                        spacing: param_spacing=None,
+                        columns: param_columns=None,
+                        page: param_page=None,
+                        dpi: param_dpi=None,
+                        shape: param_shape="square",
+                        dont_interlace: param_dont_interlace=None,
+                        file_format: param_file_format=None,
+                        stroke_width: param_stroke_width=None,
+                        stroke_color: param_stroke_color=None,
+                        fill_color: param_fill_color=None,
+                        background_color: param_background_color=None,
+                        equidistant: param_equidistant=None,
+                        number_of_dots: param_number_of_dots=None,
+                        filename: param_filename=None,
+                        footer: param_footer=None,
+                        dont_center: param_dont_center=None,
+                        json_output: param_json_output=None,
+                      ) -> Response:
+    dtg_params = {k: v for k, v in locals().items()}
+
+    dtg_shape = dtg_params.pop("shape")
+
+    dtg = DrawingTemplatesGenerator(
+        width=width,
+        height=height,
+        spacing=spacing,
+        columns=columns,
+        page=page,
+        dpi=dpi,
+        shape=shape,
+        dont_interlace=dont_interlace,
+        file_format=file_format,
+        stroke_width=stroke_width,
+        stroke_color=stroke_color,
+        fill_color=fill_color,
+        background_color=background_color,
+        equidistant=equidistant,
+        number_of_dots=number_of_dots,
+        filename=filename,
+        footer=footer,
+        dont_center=dont_center,
+        json_output=json_output,
+    dtg = DrawingTemplatesGenerator(shape=dtg_shape, **dtg_params)
+    dtg.do_draw()
+    dtg.generate_image_blob()
+
+    return Response(
+        content=dtg.png,
+        media_type="image/png",
+        headers=Headers({"Content-Disposition":
+                         "inline; filename=image.png"})
+    )
 
 
 @get("/text-to-image",
