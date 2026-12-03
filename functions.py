@@ -65,7 +65,7 @@ def get_dhammapada_qid(show_time=True) -> str:
     text_lines = [line for line in lines]
 
     if show_time:
-        text_lines.append('')
+        #  text_lines.append('')
         text_lines.append(time)
 
     text = '\n'.join(text_lines)
