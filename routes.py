@@ -46,6 +46,7 @@ from aux.params import (
     param_fortune,
     param_dhammapada_number,
     param_dhammapada_format,
+    param_dhammapada_show_time,
 )
 
 from drawing_templates_generator import DrawingTemplatesGenerator
@@ -103,12 +104,13 @@ async def root_path() -> Redirect:
      **noauth,  # pyright: ignore
      )
 async def dhammapada_qid(format: param_dhammapada_format = None,
+                         show_time: param_dhammapada_show_time = True,
                          ) -> str | Response:
 
     #  text = get_dhammapada_qid(show_time=True, space_padding=space_padding)
     #  text = get_dhammapada_qid(show_time=False, space_padding=space_padding)
     #  text = get_dhammapada_qid(show_time=False)
-    text = get_dhammapada_qid(show_time=True)
+    text = get_dhammapada_qid(show_time=show_time)
 
     if format == "png":
         png_bytes = text_to_image(text=text,

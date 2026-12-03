@@ -218,6 +218,7 @@ param_dhammapada_number = Annotated[int | None,
                                         )]
 
 dhammapada_formats = Literal["txt", "png"]
+
 param_dhammapada_format = Annotated[dhammapada_formats | None,
                                         Parameter(
                                             description="Output format; `png`"
@@ -225,3 +226,9 @@ param_dhammapada_format = Annotated[dhammapada_formats | None,
                                                         " empty for"
                                                         " `text/plain`",
                                         )]
+
+param_dhammapada_show_time = Annotated[bool,
+                              Parameter(
+                                  description="Whether show the time the verse"
+                                              "was drawn"
+                              )]
