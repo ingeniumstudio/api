@@ -58,7 +58,7 @@ def get_dhammapada_qid(show_time=True) -> str:
     file_modification_time = os.path.getmtime(qid_dhammapada_filename)
     date_time = datetime.datetime.fromtimestamp(file_modification_time)
     formatted_date_time = date_time.strftime("%a %d %b %Y, %I:%M:%S%p"
-                                             " GMT-3:00")
+                                             " GMT-3")
     time = f"[{formatted_date_time}]"
 
     lines = qid_dhammapada.split('\n')
