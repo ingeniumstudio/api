@@ -220,7 +220,7 @@ async def drawing_templates_generator(
                         footer: param_footer=BASE_DEFAULTS["footer"],
                         dont_center: param_dont_center=BASE_DEFAULTS["dont_center"],
                         json_output: param_json_output=BASE_DEFAULTS["json_output"],
-                      ) -> Response:
+                      ) -> Response | None:
 
     #  dtg_params = {k: v for k, v in locals().items()}
     #  dtg_shape = dtg_params.pop("shape")
