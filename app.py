@@ -123,7 +123,8 @@ cors_config = CORSConfig(
         allow_origins=["https://hoppscotch.io"],
         allow_methods=["*"],
         allow_headers=["*"],
-        allow_credentials=True)
+)
+        #  allow_credentials=True)
 
 template_config = TemplateConfig(directory=Path("templates"),
         engine=JinjaTemplateEngine)
