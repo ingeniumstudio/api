@@ -120,7 +120,9 @@ route_handlers = [
         ]
 
 cors_config = CORSConfig(
-        allow_origins=["https://hoppscotch.io"],
+        allow_origins=[
+            "https://kassius.org",
+            "https://hoppscotch.io"],
         allow_methods=["*"],
         allow_headers=["*"],
 )
