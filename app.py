@@ -16,6 +16,9 @@ from litestar.contrib.jinja import JinjaTemplateEngine
 from litestar.template.config import TemplateConfig
 
 from litestar.openapi.config import OpenAPIConfig
+
+from litestar.config.cors import CORSConfig
+
 from litestar.openapi.plugins import (
     RapidocRenderPlugin,
 	RedocRenderPlugin,
@@ -116,6 +119,12 @@ route_handlers = [
         dhammapada_qid_dashboard,
         ]
 
+cors_config = CORSConfig(
+        allow_origins=["https://hoppscotch.io"],
+        allow_methods=["*"],
+        allow_headers=["*"],
+        allow_credentials=True)
+
 template_config = TemplateConfig(directory=Path("templates"),
         engine=JinjaTemplateEngine)
 
@@ -123,6 +132,7 @@ template_config = TemplateConfig(directory=Path("templates"),
 # https://docs.litestar.dev/2/reference/app.html
 
 app = Litestar(route_handlers=route_handlers,
+               cors_config=cors_config,
                middleware=[auth_mw],
                logging_config=logging_config,
                template_config=template_config,
