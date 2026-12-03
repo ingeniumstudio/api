@@ -228,7 +228,7 @@ async def drawing_templates_generator(
                         columns: param_columns=None,
                         page: param_page=None,
                         dpi: param_dpi=None,
-                        shape: param_shape="square",
+                        shape: param_shape=None,
                         dont_interlace: param_dont_interlace=None,
                         file_format: param_file_format=None,
                         stroke_width: param_stroke_width=None,

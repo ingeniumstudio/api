@@ -60,7 +60,7 @@ param_dpi = Annotated[int | None,
                               )]
 
 
-param_shape = Annotated[Literal[*MODE_DEFAULT.keys()],
+param_shape = Annotated[Literal[*MODE_DEFAULT.keys()] | None,
                               Parameter(
                                   description=f"Mode (Shape). Valid values "
                                               f"are: {MODE_DEFAULT.keys()}",
