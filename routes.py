@@ -35,9 +35,10 @@ from functions import (
 
 from aux.params import (
     param_optional_text,
-    param_required_text,
+    #  param_required_text,
+    param_text,
     param_padding,
-    param_space_padding,
+    #  param_space_padding,
     param_foreground_color,
     param_background_color,
     param_font_size,
@@ -103,7 +104,8 @@ async def root_path() -> Redirect:
      description="From our bot",
      **noauth,  # pyright: ignore
      )
-async def dhammapada_qid(format: param_dhammapada_format = None,
+#  async def dhammapada_qid(format: param_dhammapada_format = None,
+async def dhammapada_qid(format: param_dhammapada_format = "txt",
                          show_time: param_dhammapada_show_time = True,
                          ) -> str | Response:
 
@@ -126,17 +128,19 @@ async def dhammapada_qid(format: param_dhammapada_format = None,
                              "inline; filename=image.png"})
         )
 
-    return text
+    if format == "txt":
+        return text
 
 
 @get("/display-dhammapada",
      media_type=MediaType.TEXT,
      summary="displays dhammapada",
-     description="Display a random verse from the Dhammapada if `number` is not specified, verse `number` otherwise",
+     description="Display a random verse from the Dhammapada if `number` is"
+                 " not specified, verse `number` otherwise",
      **noauth,  # pyright: ignore
      )
 async def display_dhammapada(number: param_dhammapada_number = None,
-                             format: param_dhammapada_format = None,
+                             format: param_dhammapada_format = "txt",
                              padding: param_padding = 22,
                              foreground_color: param_foreground_color = "white",
                              background_color: param_background_color = "black",
@@ -166,7 +170,8 @@ async def display_dhammapada(number: param_dhammapada_number = None,
                              "inline; filename=image.png"})
         )
 
-    return text
+    elif format == "txt":
+        return text
 
 #  async def drawing_templates_generator(
 #                          width: param_width=None,
@@ -280,10 +285,11 @@ async def text_to_img(
                       font_size: param_font_size = 16,
                       box: param_box = False,
                       cowsay: param_cowsay = False,
-                      fortune: param_fortune = False,
+                      #  fortune: param_fortune = False,
                       ) -> Response:
 
-    if fortune or not text:
+    #  if fortune or not text:
+    if not text:
         text = fortune_function()
 
     if cowsay:
@@ -313,7 +319,7 @@ async def text_to_img(
      description="Cowsays `text`",
      **noauth,  # pyright: ignore
      )
-async def get_cowsay(text: param_required_text) -> str:
+async def get_cowsay(text: param_text) -> str:
     cowsaying = cowsay_function(text=text)
 
     return cowsaying
@@ -325,7 +331,7 @@ async def get_cowsay(text: param_required_text) -> str:
      description="Displays `text` inside box",
      **noauth,  # pyright: ignore
      )
-async def get_box(text: param_required_text) -> str:
+async def get_box(text: param_text) -> str:
     text_box = box_function(text=text)
 
     return text_box
@@ -363,7 +369,7 @@ async def get_specific() -> str:
      description="Testing templates",
      **noauth,  # pyright: ignore
      )
-async def get_index(text: param_required_text) -> Template:
+async def get_index(text: param_text) -> Template:
     context = {"text": text}
 
     index = Template(template_name="index.html.jinja2", context=context)
