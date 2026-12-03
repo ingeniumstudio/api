@@ -60,7 +60,12 @@ param_dpi = Annotated[int | None,
                               )]
 
 
-param_shape = Annotated[Literal[*MODE_DEFAULT.keys()] | None,
+#  param_shape = Annotated[Literal[*MODE_DEFAULT.keys()] | None,
+#                                Parameter(
+#                                    description=f"Mode (Shape). Valid values "
+#                                                f"are: {MODE_DEFAULT.keys()}",
+#                                )]
+param_shape = Annotated[str | None,
                               Parameter(
                                   description=f"Mode (Shape). Valid values "
                                               f"are: {MODE_DEFAULT.keys()}",
@@ -73,7 +78,12 @@ param_dont_interlace = Annotated[bool | None,
                           )]
 
 
-param_file_format = Annotated[Literal[*SUPPORTED_FORMATS] | None,
+#  param_file_format = Annotated[Literal[*SUPPORTED_FORMATS] | None,
+#                                Parameter(
+#                                    description=f"File format. Valid values "
+#                                                f"are: {SUPPORTED_FORMATS}",
+#                                )]
+param_file_format = Annotated[str | None,
                               Parameter(
                                   description=f"File format. Valid values "
                                               f"are: {SUPPORTED_FORMATS}",
