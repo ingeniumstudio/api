@@ -270,7 +270,7 @@ async def drawing_templates_generator(
 
     dtg.do_draw()
 
-    if file_format == "png":
+    if dtg.file_format == "png":
         dtg.generate_png_blob()
         dtg.generate_filename()
 
@@ -281,7 +281,7 @@ async def drawing_templates_generator(
                              f"inline; filename={dtg.filename}"})
         )
 
-    elif file_format == "pdf":
+    elif dtg.file_format == "pdf":
         dtg.generate_pdf_blob()
         dtg.generate_filename()
 
