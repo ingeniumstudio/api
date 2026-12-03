@@ -246,6 +246,9 @@ async def drawing_templates_generator(
     #  dtg_params = {k: v for k, v in locals().items()}
     #  dtg_shape = dtg_params.pop("shape")
 
+    if not shape:
+        shape = "square"
+
     dtg = DrawingTemplatesGenerator(
         width=width,
         height=height,
