@@ -249,6 +249,9 @@ async def drawing_templates_generator(
     if not shape:
         shape = "square"
 
+    if not file_format:
+        file_format = "png"
+
     dtg = DrawingTemplatesGenerator(
         width=width,
         height=height,
